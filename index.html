@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IQ va EQ darajasini tekshiruvchi interaktiv test">
+  <title>IQ & EQ Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Bosh sahifa">
+        <span class="brand-mark">I<span>E</span></span>
+        <span>IQ &amp; EQ Test</span>
+      </a>
+      <button class="icon-button" id="themeButton" type="button" aria-label="Mavzuni almashtirish">
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      </button>
+    </header>
+
+    <section class="screen active" id="profileScreen">
+      <div class="profile-card">
+        <div class="profile-heading">
+          <span class="eyebrow"><i></i> SHAXSIY MA’LUMOTLAR</span>
+          <h1>Sizni tanishtiring</h1>
+          <p>Ma’lumotlaringizga mos IQ va EQ savollari tayyorlanadi.</p>
+        </div>
+        <form id="profileForm" class="profile-form" novalidate>
+          <div class="form-grid">
+            <label>
+              <span>Ism</span>
+              <input id="firstName" name="firstName" type="text" placeholder="Masalan: Aziza" autocomplete="given-name" required maxlength="30" aria-describedby="profileError">
+            </label>
+            <label>
+              <span>Familiya</span>
+              <input id="lastName" name="lastName" type="text" placeholder="Masalan: Karimova" autocomplete="family-name" required maxlength="30" aria-describedby="profileError">
+            </label>
+          </div>
+          <label>
+            <span>Yosh guruhi</span>
+            <select id="ageGroup" name="ageGroup" required aria-describedby="profileError">
+              <option value="">Yosh guruhini tanlang</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Jins</legend>
+            <div class="gender-options">
+              <label class="gender-option">
+                <input type="radio" name="gender" value="Ayol" required>
+                <span>Ayol</span>
+              </label>
+              <label class="gender-option">
+                <input type="radio" name="gender" value="Erkak" required>
+                <span>Erkak</span>
+              </label>
+            </div>
+          </fieldset>
+          <p class="form-error" id="profileError" aria-live="polite"></p>
+          <button class="primary-button profile-submit" type="submit">Davom etish <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen" id="welcomeScreen">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="eyebrow"><i></i> PROFESSIONAL TEST</span>
+          <h1>O‘z qobiliyatingizni <span>aniqlang</span></h1>
+          <p>Intellekt va hissiy idrok darajangizni zamonaviy test orqali tekshirib ko‘ring.</p>
+
+          <div class="test-options" role="radiogroup" aria-label="Test turini tanlang">
+            <button class="test-option selected" type="button" data-type="iq" role="radio" aria-checked="true">
+              <span class="option-icon"><svg viewBox="0 0 24 24"><path d="M9.5 4a5.5 5.5 0 0 0-2 10.62V17h9v-2.38A5.5 5.5 0 0 0 14.5 4M9 21h6M12 1v2M4.22 4.22l1.42 1.42M19.78 4.22l-1.42 1.42"/></svg></span>
+              <span><strong>IQ Test</strong><small id="iqTestMeta">Savollar soni yuklanmoqda</small></span>
+              <i class="check-dot"></i>
+            </button>
+            <button class="test-option" type="button" data-type="eq" role="radio" aria-checked="false">
+              <span class="option-icon heart-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg></span>
+              <span><strong>EQ Test</strong><small id="eqTestMeta">Savollar soni yuklanmoqda</small></span>
+              <i class="check-dot"></i>
+            </button>
+          </div>
+
+          <button class="primary-button" id="startButton" type="button">
+            Testni boshlash
+            <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <p id="testInstructions" class="test-instructions" aria-live="polite"></p>
+          <p class="form-error" id="welcomeError" aria-live="polite"></p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="brain-wrap">
+            <div class="ring ring-one"></div>
+            <div class="ring ring-two"></div>
+            <div class="brain-illustration">🧠</div>
+            <span class="float-chip chip-left">IQ</span>
+            <span class="float-chip chip-right">EQ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="quizScreen">
+      <div class="quiz-card">
+        <div class="quiz-header">
+          <div>
+            <span class="quiz-label" id="quizLabel">IQ TEST</span>
+            <strong id="questionNumber">Savol 1 / 1</strong>
+          </div>
+          <div class="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="timer">15:00</span></div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+        <h2 id="questionText"></h2>
+        <div class="answers" id="answers"></div>
+
+        <div class="quiz-footer">
+          <button class="secondary-button" id="backButton" type="button">Oldingi savol</button>
+          <button class="primary-button next-button" id="nextButton" type="button" disabled>Keyingi savol <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="resultScreen">
+      <div class="result-card">
+        <div class="result-icon" id="resultIcon">🏆</div>
+        <span class="eyebrow"><i></i> NATIJA TAYYOR</span>
+        <h1>Tabriklaymiz!</h1>
+        <p id="resultDescription">Siz testni muvaffaqiyatli yakunladingiz.</p>
+        <p id="timeUpMessage" class="time-up-message" role="status" hidden>Vaqt tugadi — natija berilgan javoblar asosida hisoblandi.</p>
+        <div class="result-profile" id="resultProfile"></div>
+        <h2 class="result-type" id="resultType">IQ natijasi</h2>
+        <div class="score-circle">
+          <div><strong id="scoreValue">0</strong><small id="scoreUnit">/100</small></div>
+        </div>
+        <div class="result-stats">
+          <div><span id="resultMetricLabel">To‘g‘ri javoblar</span><strong id="correctCount">0/0</strong></div>
+          <div><span>Daraja</span><strong id="resultLevel">—</strong></div>
+        </div>
+        <section class="result-breakdown" id="iqBreakdown" aria-labelledby="iqChartTitle" hidden>
+          <h2 id="iqChartTitle">IQ yo‘nalishlari</h2>
+          <div class="category-chart" id="iqCategoryChart"></div>
+          <p class="chart-caption">Ustunlar shu testdagi yo‘nalish bo‘yicha xom ball ulushini ko‘rsatadi.</p>
+        </section>
+        <section class="result-breakdown" id="eqBreakdown" aria-labelledby="eqBreakdownTitle" hidden>
+          <h2 id="eqBreakdownTitle">EQ yo‘nalishlari</h2>
+          <div class="eq-breakdown-list" id="eqCategoryBreakdown"></div>
+        </section>
+        <p class="result-advice" id="resultAdvice"></p>
+        <p class="result-disclaimer">Bu onlayn test bo‘lib, rasmiy psixologik yoki klinik IQ test emas. Natija taxminiy va faqat o‘zini baholash uchun.</p>
+        <button class="primary-button" id="restartButton" type="button">Yana test topshirish</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
