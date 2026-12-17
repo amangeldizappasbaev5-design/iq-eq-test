@@ -904,7 +904,7 @@ function showResult(wasTimedOut = timedOut, options = {}) {
   } else {
     renderEqBreakdown(result.dimensions);
     document.getElementById("resultAdvice").textContent =
-      `EQ darajasi: ${result.level}. Yo‘nalishlar bo‘yicha tavsiyalar yuqorida keltirilgan.`;
+      `EQ darajasi: ${result.level}. Bu natija kundalik hissiy xatti-harakatlarni taxminiy baholaydi va o‘zini anglashga yordam beradi. Yo‘nalishlar bo‘yicha tavsiyalar yuqorida keltirilgan.`;
   }
 
   if (testType === "iq") {
