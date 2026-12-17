@@ -41,5 +41,11 @@ window.TEST_APP_CONFIG = {
     iq: { enabled: true, minutes: 15 },
     eq: { enabled: true, minutes: 20 }
   },
-  storageKey: "iq-eq-test-session-v2"
+  storageKey: "iq-eq-test-session-v2",
+  profileStorageKey: "iq-eq-profile-v2",
+  themeStorageKey: "iq-eq-theme-v1",
+  clientStorageKey: "iq-eq-client-v1",
+  participantMapStorageKey: "iq-eq-participants-v1",
+  apiBaseUrl: "",
+  leaderboardRefreshMs: 15000
 };

@@ -10,27 +10,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="dark">
   <div class="bg-orb orb-one"></div>
   <div class="bg-orb orb-two"></div>
 
   <main class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Bosh sahifa">
+      <a class="brand" href="#" id="brandLink" aria-label="Bosh sahifa">
         <span class="brand-mark">I<span>E</span></span>
         <span>IQ &amp; EQ Test</span>
       </a>
-      <button class="icon-button" id="themeButton" type="button" aria-label="Mavzuni almashtirish">
-        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-      </button>
+      <div class="topbar-actions">
+        <button class="nav-pill active" id="navTestButton" type="button">Testlar</button>
+        <button class="nav-pill" id="navLeaderboardButton" type="button">
+          <span>🏆 IQ reytingi</span>
+          <span class="nav-badge" id="leaderboardCountBadge" hidden>0</span>
+        </button>
+        <button class="icon-button" id="themeButton" type="button" aria-label="Mavzuni almashtirish">
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+      </div>
     </header>
 
     <section class="screen active" id="profileScreen">
       <div class="profile-card">
         <div class="profile-heading">
           <span class="eyebrow"><i></i> SHAXSIY MA’LUMOTLAR</span>
-          <h1>Sizni tanishtiring</h1>
-          <p>Ma’lumotlaringizga mos IQ va EQ savollari tayyorlanadi.</p>
+          <h1 id="profileHeadingTitle">Sizni tanishtiring</h1>
+          <p id="profileHeadingDesc">Ma’lumotlaringizga mos IQ va EQ savollari tayyorlanadi.</p>
         </div>
         <form id="profileForm" class="profile-form" novalidate>
           <div class="form-grid">
@@ -43,6 +50,10 @@
               <input id="lastName" name="lastName" type="text" placeholder="Masalan: Karimova" autocomplete="family-name" required maxlength="30" aria-describedby="profileError">
             </label>
           </div>
+          <label>
+            <span>Taxallus <em class="optional-label">(ixtiyoriy — IQ reytingida ko‘rinadi)</em></span>
+            <input id="nickname" name="nickname" type="text" placeholder="Masalan: Aziza_IQ (bo‘sh qolsa ism-familiya chiqadi)" autocomplete="nickname" maxlength="30" aria-describedby="profileError">
+          </label>
           <label>
             <span>Yosh guruhi</span>
             <select id="ageGroup" name="ageGroup" required aria-describedby="profileError">
@@ -63,7 +74,10 @@
             </div>
           </fieldset>
           <p class="form-error" id="profileError" aria-live="polite"></p>
-          <button class="primary-button profile-submit" type="submit">Davom etish <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+          <div class="profile-actions">
+            <button class="secondary-button" id="cancelProfileEditButton" type="button" hidden>Bekor qilish</button>
+            <button class="primary-button profile-submit" type="submit">Davom etish <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
         </form>
       </div>
     </section>
@@ -72,6 +86,16 @@
       <div class="hero-card">
         <div class="hero-content">
           <span class="eyebrow"><i></i> PROFESSIONAL TEST</span>
+          <div class="active-profile-bar" id="activeProfileBanner" hidden>
+            <div class="active-profile-info">
+              <span class="profile-avatar">👤</span>
+              <div>
+                <strong id="activeProfileName">Foydalanuvchi</strong>
+                <small id="activeProfileMeta">Yosh guruhi</small>
+              </div>
+            </div>
+            <button class="text-action-btn" id="editProfileFromWelcomeBtn" type="button">Ism va yoshni o‘zgartirish</button>
+          </div>
           <h1>O‘z qobiliyatingizni <span>aniqlang</span></h1>
           <p>Intellekt va hissiy idrok darajangizni zamonaviy test orqali tekshirib ko‘ring.</p>
 
@@ -88,10 +112,15 @@
             </button>
           </div>
 
-          <button class="primary-button" id="startButton" type="button">
-            Testni boshlash
-            <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
+          <div class="welcome-cta-group">
+            <button class="primary-button" id="startButton" type="button">
+              Testni boshlash
+              <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button class="secondary-button leaderboard-shortcut-btn" id="openLeaderboardFromWelcomeBtn" type="button">
+              🏆 IQ reytingini ko‘rish
+            </button>
+          </div>
           <p id="testInstructions" class="test-instructions" aria-live="polite"></p>
           <p class="form-error" id="welcomeError" aria-live="polite"></p>
         </div>
@@ -145,6 +174,7 @@
           <div><span id="resultMetricLabel">To‘g‘ri javoblar</span><strong id="correctCount">0/0</strong></div>
           <div><span>Daraja</span><strong id="resultLevel">—</strong></div>
         </div>
+        <div class="leaderboard-sync-status" id="leaderboardSyncStatus" role="status" aria-live="polite" hidden></div>
         <section class="result-breakdown" id="iqBreakdown" aria-labelledby="iqChartTitle" hidden>
           <h2 id="iqChartTitle">IQ yo‘nalishlari</h2>
           <div class="category-chart" id="iqCategoryChart"></div>
@@ -156,7 +186,68 @@
         </section>
         <p class="result-advice" id="resultAdvice"></p>
         <p class="result-disclaimer">Bu onlayn test bo‘lib, rasmiy psixologik yoki klinik IQ test emas. Natija taxminiy va faqat o‘zini baholash uchun.</p>
-        <button class="primary-button" id="restartButton" type="button">Yana test topshirish</button>
+        <div class="result-actions">
+          <button class="primary-button" id="restartButton" type="button">Qayta topshirish</button>
+          <button class="secondary-button" id="switchTestButton" type="button">Boshqa test tanlash</button>
+          <button class="secondary-button" id="editProfileFromResultBtn" type="button">Ism va yoshni o‘zgartirish</button>
+          <button class="secondary-button leaderboard-shortcut-btn" id="viewLeaderboardFromResultBtn" type="button">🏆 IQ reytingi</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="leaderboardScreen">
+      <div class="leaderboard-card">
+        <div class="leaderboard-head">
+          <div>
+            <span class="eyebrow"><i></i> UMUMIY ONLAYN REYTING</span>
+            <h1>IQ <span>Reytingi</span></h1>
+            <p class="leaderboard-subtitle">Barcha foydalanuvchilarning tasdiqlangan IQ natijalari kamayish tartibida.</p>
+          </div>
+          <div class="leaderboard-head-actions">
+            <span class="live-status-pill" id="leaderboardLiveStatus">
+              <span class="live-dot"></span>
+              <span id="leaderboardLiveText">Yuklanmoqda...</span>
+            </span>
+            <button class="icon-button" id="refreshLeaderboardBtn" type="button" aria-label="Reytingni yangilash" title="Reytingni yangilash">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </button>
+            <button class="secondary-button back-to-tests-btn" id="backFromLeaderboardBtn" type="button">Testga qaytish</button>
+          </div>
+        </div>
+
+        <div class="my-rank-banner" id="myRankCard" hidden>
+          <div class="my-rank-info">
+            <span class="my-rank-badge" id="myRankNumber">#1</span>
+            <div>
+              <strong id="myRankName">Sizning natijangiz</strong>
+              <small id="myRankMeta">0 IQ • 0 ishtirokchi ichida</small>
+            </div>
+          </div>
+          <button class="primary-button my-rank-find-btn" id="findMyRankButton" type="button">O‘z natijamni topish</button>
+        </div>
+
+        <div class="podium-grid" id="leaderboardPodium" aria-label="TOP 3 foydalanuvchilar"></div>
+
+        <div class="leaderboard-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="leaderboardSearch" type="search" placeholder="Taxallus yoki ism bo‘yicha qidirish..." maxlength="60" aria-label="Reytingdan qidirish">
+          </div>
+          <select id="leaderboardAgeFilter" class="leaderboard-filter-select" aria-label="Yosh guruhi bo‘yicha saralash">
+            <option value="all">Barcha yoshlar</option>
+          </select>
+        </div>
+
+        <div class="leaderboard-status-msg" id="leaderboardErrorBox" hidden></div>
+
+        <div class="leaderboard-table-wrap">
+          <div class="leaderboard-table-head" aria-hidden="true">
+            <span>O‘rin</span>
+            <span>Taxallus / Ism</span>
+            <span>IQ Natija</span>
+          </div>
+          <div class="leaderboard-list" id="leaderboardList" role="list"></div>
+        </div>
       </div>
     </section>
   </main>

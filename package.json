@@ -1,0 +1,13 @@
+{
+  "name": "iq-eq-test-platform",
+  "version": "2.0.0",
+  "description": "IQ & EQ Test Platform with shared online IQ leaderboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
